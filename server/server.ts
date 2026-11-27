@@ -9,13 +9,23 @@ dotenv.config();
 // Instantiate Express using the correct function reference
 const app: Express = express(); 
 
-// Use CORS for cross-origin requests from React frontend
+const localOrigins = [
+    'http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175',
+    'http://127.0.0.1:5173', 'http://127.0.0.1:5174', 'http://127.0.0.1:5175',
+];
+const configuredOrigins = (process.env.FRONTEND_ORIGIN || '')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
+// Allow the production site through FRONTEND_ORIGIN while keeping local development origins.
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175', 'http://127.0.0.1:5173', 'http://127.0.0.1:5174', 'http://127.0.0.1:5175'],
+    origin: [...localOrigins, ...configuredOrigins],
     credentials: true,
 }));
 
 app.use(express.json()); // Body parser for raw JSON
+app.get('/healthz', (_req, res) => res.status(200).json({ status: 'ok' }));
 
 // Routes will be dynamically imported after DB connection to avoid circular ESM/CJS issues
 

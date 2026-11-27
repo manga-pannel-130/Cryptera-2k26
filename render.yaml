@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: cryptera-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: https://cryptera-web.onrender.com
+
+  - type: web
+    name: cryptera-web
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://cryptera-api.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

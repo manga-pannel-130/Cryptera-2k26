@@ -86,7 +86,8 @@ Run from the repository root unless noted:
 | `npm run preview` | Preview the built frontend locally |
 | `npm run lint` | Run ESLint over the project |
 | `cd server && npm run dev` | Start the API with `ts-node-dev` |
-| `cd server && npm start` | Start the compiled API from `server/dist/server.js` (compile the server first with its TypeScript compiler) |
+| `cd server && npm run build` | Compile the API into `server/dist/` |
+| `cd server && npm start` | Start the compiled API from `server/dist/server.js` |
 
 ## API overview
 
@@ -100,11 +101,16 @@ The API base path defaults to `http://localhost:5000/api` and can be changed usi
 | `GET` | `/events` | Public | List database events |
 | `GET` | `/events/:id` | Public | Fetch one database event |
 | `POST` | `/events/:id/register` | Bearer token | Register the authenticated user for an event |
-| `POST` | `/events/seed` | Public | Replace database events with sample records |
 | `POST` | `/contact` | Public | Validate and save a contact message |
-| `GET` | `/contact` | Public | List contact messages |
+| `GET` | `/healthz` | Public | Health check for hosting platforms |
 
-For protected endpoints, send `Authorization: Bearer <token>`. The event seed endpoint deletes existing event records before inserting its sample data; only use it with a development database. The contact-list endpoint is currently public and should be access-controlled before exposing the API to the internet.
+For protected endpoints, send `Authorization: Bearer <token>`. The destructive event seed route is available only when the API runs outside production. Contact submissions are accepted, but there is no public endpoint to list them.
+
+## Deploying to Render
+
+The root `render.yaml` defines a static frontend and a separate Node API service. Create a Render Blueprint from this repository and provide `MONGO_URI` through Render's secret-variable prompt; the Blueprint generates a `JWT_SECRET`. The frontend is configured to use `https://cryptera-api.onrender.com/api`, and the API allows `https://cryptera-web.onrender.com`. If you choose different service names or custom domains, update `VITE_API_URL` and `FRONTEND_ORIGIN` to match before deploying. The static site includes a rewrite to support direct loads of React Router routes.
+
+Use a production MongoDB database and a database user with only the required privileges. Never add database credentials to `render.yaml` or a `VITE_` variable.
 
 ## Project layout
 

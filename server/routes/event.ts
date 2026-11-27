@@ -8,7 +8,10 @@ const router = Router();
 // Public routes
 router.get('/', getEvents);
 router.get('/:id', getEventById);
-router.post('/seed', seedEvents); // Run this once to populate the database
+// Seeding clears the event collection, so keep the helper available only in development.
+if (process.env.NODE_ENV !== 'production') {
+    router.post('/seed', seedEvents);
+}
 
 // Protected routes
 router.post('/:id/register', protect, registerForEvent);
