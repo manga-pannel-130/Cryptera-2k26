@@ -1,0 +1,72 @@
+export type SiteEvent = { title: string; category: string; description: string; prize?: string; time?: string };
+
+export const eventGroups: Record<string, SiteEvent[]> = {
+  'TECHNICAL EVENTS': [
+    ['0xDebug', 'DEBUG', 'Find bugs faster than others can read code.'],
+    ['Code In Chaos', 'DEBUG', 'Code under pressure where rules don’t stay stable.'],
+    ['CP Royale', 'CODING', 'Competitive programming with real-time pressure.'],
+    ['Cryptera Coding Contest', 'CODING', 'High-intensity coding competition to challenge logic, speed, and problem-solving skills.'],
+    ['Cyber Ops - Capture The Flag', 'SECURITY', 'Hack legally or don’t play at all.'],
+    ['Pixel Decode', 'VISUAL', 'Decode what’s hidden in plain sight.'],
+    ['Prompt Engineering', 'AI', 'Replicate an image using only prompt precision.'],
+    ['Reverse Coding', 'CODING', 'Decode the logic without seeing the problem.'],
+    ['Technical Puzzle clash', 'PUZZLE', 'Computer science meets rapid-fire logic.'],
+    ['UI Glow-Up', 'DESIGN', 'Make ugly interfaces look professional.'],
+    ['Vibe Coding', 'CODING', 'Build fast, code smart, and let AI boost your workflow.'],
+  ].map(([title, category, description]) => ({ title, category, description, prize: '₹2,500' })),
+  'FLAGSHIP EVENTS': [
+    { title: 'Hackathon', category: 'FLAGSHIP', description: 'A coding marathon to build innovative solutions. Themes include Generative AI, cybersecurity, HealthTech, AgriTech, EdTech, smart cities, and open innovation.', prize: '₹25,000' },
+    { title: 'Project Showcase', category: 'FLAGSHIP', description: 'Present an innovative project, demonstrate your work, and get feedback from industry experts.', prize: '₹10,000' },
+    { title: 'PC Building', category: 'FLAGSHIP', description: 'A hands-on computer assembly competition testing hardware knowledge and skills.', prize: '₹5,000' },
+    { title: 'Paper Presentation', category: 'FLAGSHIP', description: 'Present innovative ideas or research and impress experts with your technical insights.', prize: '₹5,000' },
+  ],
+  WORKSHOPS: [
+    { title: 'Gen AI Workshop: From Prompts to Prototypes', category: 'WORKSHOP', description: 'Explore how generative AI can turn simple prompts into functional prototypes.', time: 'Jan 30 · 10:00 AM – 12:00 PM' },
+    { title: 'Explore Full Stack: The Ultimate Hands-on Workshop', category: 'WORKSHOP', description: 'Level up your web development with React, MongoDB, Express, and Node.js.', time: 'Jan 30 · 2:00 PM – 4:00 PM' },
+    { title: 'Emerging Cyber Threats: Attacks, Trends, and Defense Strategies', category: 'WORKSHOP', description: 'Learn about advanced cyberattacks, evolving threat patterns, and effective defense strategies.', time: 'Jan 31 · 10:00 AM – 12:00 PM' },
+    { title: 'LLM and Agentic AI: Intelligent Models, Autonomy, and Future Innovations', category: 'WORKSHOP', description: 'Explore how LLMs and agentic AI enable autonomous decision-making.', time: 'Jan 31 · 2:00 PM – 4:00 PM' },
+  ],
+  'NON-TECHNICAL EVENTS': [
+    ['Attack On Anime', 'MEDIA', 'Anime quiz showdown for fans.'], ['Audio Arena', 'AUDIO', 'A musical challenge of listening skills, rhythm, and reflexes.'], ['Chess', 'GAMING', 'Strategic chess tournament for players of all skill levels.'], ['Escape Room', 'PUZZLE', 'Solve clues and beat the clock to escape.'], ['IPL Auction', 'SPORTS', 'Build your dream team in an IPL auction simulation.'], ['Marvel/DC Quiz', 'QUIZ', 'Test your superhero knowledge in a battle of wits.'], ['Movie Quiz', 'MEDIA', 'Test your cinema knowledge from classics to new releases.'], ['Poster Design', 'VISUAL', 'Create a striking poster inspired by the event theme.'], ['Recall Rumble', 'CHALLENGE', 'An epic showdown that pushes your recall abilities to the limit.'], ['Selling Showdown', 'BUSINESS', 'Craft compelling pitches and sell any idea.'], ['Sherlock Holmes', 'MYSTERY', 'Analyze clues, piece together evidence, and solve mysteries.'], ['Treasure Hunt', 'MYSTERY', 'Follow clues, solve puzzles, and find hidden treasures.'], ['Typing Thunder', 'SPEED', 'Showcase your typing speed and accuracy.'],
+  ].map(([title, category, description]) => ({ title, category, description, prize: '₹2,500' })),
+};
+
+export const timeline: Record<number, SiteEvent[]> = {
+  1: [
+    ['Inauguration','CEREMONY','Grand opening ceremony to kickstart CRYPTERA 2K26. Welcome address and event overview.','9:00 AM'],
+    ['Paper Presentation','EVENT','Present innovative ideas or research and impress experts with your technical insights.','9:00 AM – 4:00 PM'],
+    ['Hackathon','CODING','Develop projects until 2:00 PM, then present. Teams can attend other events or continue development before presentations.','9:00 AM – 4:00 PM'],
+    ['Vibe Coding','CODING','Build a cool, functional website while coding to creativity and flow.','9:30 AM'],
+    ['Treasure Hunt','MYSTERY','Follow the clues, solve the puzzles, and find the hidden treasures.','9:45 AM'],
+    ['Gen AI Workshop: From Prompts to Prototypes','WORKSHOP','Explore how generative AI can turn simple prompts into functional prototypes.','10:00 AM – 12:00 PM'],
+    ['CP Royale','TECHNICAL','Battle through algorithmic challenges, with Round 2 featuring thrilling 1-on-1 duels.','10:15 AM'],
+    ['Selling Showdown','BUSINESS','Craft compelling pitches and showcase your ability to sell any idea.','10:30 AM'],
+    ['Reverse Coding','CODING','Crack the logic by writing code using only given inputs and outputs.','11:15 AM'],
+    ['Escape Room','PUZZLE','Beat the mastermind in time to stop the disaster.','11:35 AM'],
+    ['UI Glow-Up','DESIGN','Craft visually appealing interfaces using Figma and your design sense.','11:45 AM'],
+    ['Marvel/DC Quiz','QUIZ','Test your knowledge and go head-to-head with other fans.','12:15 PM'],
+    ['PC Building','HARDWARE','Hands-on computer assembly competition testing hardware knowledge and skills.','2:00 PM'],
+    ['Typing Thunder','SPEED','Type passages quickly and accurately to win.','2:00 PM'],
+    ['Explore Full Stack: The Ultimate Hands-on Workshop','LEARNING','Level up your web development with React, MongoDB, Express, and Node.js.','2:00 PM – 4:00 PM'],
+    ['0xDebug','DEBUG','Spot and fix bugs or missing logic in faulty code snippets.','2:30 PM'],
+    ['Poster Design','VISUAL','Create a stunning poster that captures the theme.','2:45 PM'],
+    ['Technical Puzzle clash','PUZZLE','Test your technical knowledge across CS fundamentals in a gamified way.','3:15 PM'],
+    ['Attack On Anime','MEDIA','Put your anime knowledge to the test against other enthusiasts.','3:30 PM'],
+  ].map(([title, category, description, time]) => ({ title, category, description, time })),
+  2: [
+    ['Paper Presentation (Day 2)','EVENT','Present innovative ideas or research and impress experts with your technical insights.','9:00 AM – 12:30 PM'],
+    ['Prompt Engineering','TECHNICAL','Master the art of AI prompt crafting and optimization techniques.','9:00 AM'],
+    ['Recall Rumble','CHALLENGE','Test your memory in an epic showdown.','9:15 AM'],
+    ['Cryptera Coding Contest','CODING','Competitive programming featuring complex algorithmic problems and data structures.','10:00 AM'],
+    ['Chess','GAMING','Strategic chess tournament for players of all skill levels.','10:00 AM'],
+    ['Emerging Cyber Threats: Attacks, Trends, and Defense Strategies','WORKSHOP','Explore advanced cyberattacks and strategies to protect digital infrastructure.','10:00 AM – 12:00 PM'],
+    ['Cyber Ops - Capture The Flag','SECURITY','Capture the Flag cybersecurity challenge. Hack, decrypt, and solve your way to victory.','10:30 AM'],
+    ['Audio Arena','AUDIO','A musical showdown testing listening skills, rhythm, and reflexes.','10:45 AM'],
+    ['Code In Chaos','DEBUG','Debug and fix chaotic code under pressure.','11:15 AM'],
+    ['Sherlock Holmes','MYSTERY','Analyze crime scenes, piece together clues, and solve mysteries.','11:30 AM'],
+    ['Movie Quiz','MEDIA','Challenge yourself with our exciting movie quiz.','1:30 PM'],
+    ['Pixel Decode','VISUAL','Decode hidden messages and patterns in digital images.','2:00 PM'],
+    ['IPL Auction','SPORTS','Build your dream team in a strategic IPL auction simulation.','2:00 PM'],
+    ['LLM and Agentic AI: Intelligent Models, Autonomy, and Future Innovations','LEARNING','Explore how LLMs and agentic AI enable autonomous decision-making.','2:00 PM – 4:00 PM'],
+  ].map(([title, category, description, time]) => ({ title, category, description, time })),
+};
