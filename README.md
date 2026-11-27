@@ -108,7 +108,7 @@ For protected endpoints, send `Authorization: Bearer <token>`. The destructive e
 
 ## Deploying to Render
 
-The root `render.yaml` defines a static frontend and a separate Node API service. Create a Render Blueprint from this repository and provide `MONGO_URI` through Render's secret-variable prompt; the Blueprint generates a `JWT_SECRET`. The frontend is configured to use `https://cryptera-api.onrender.com/api`, and the API allows `https://cryptera-web.onrender.com`. If you choose different service names or custom domains, update `VITE_API_URL` and `FRONTEND_ORIGIN` to match before deploying. The static site includes a rewrite to support direct loads of React Router routes.
+The root `render.yaml` defines a free static frontend and a free Node API service. Create a Render Blueprint from this repository and provide `MONGO_URI` through Render's secret-variable prompt; the Blueprint generates a `JWT_SECRET`. The frontend is configured to use `https://cryptera-api.onrender.com/api`, and the API allows `https://cryptera-web.onrender.com`. If you choose different service names or custom domains, update `VITE_API_URL` and `FRONTEND_ORIGIN` to match before deploying. The static site includes a rewrite to support direct loads of React Router routes. Free API instances sleep after 15 minutes without requests and can take about a minute to wake up.
 
 Use a production MongoDB database and a database user with only the required privileges. Never add database credentials to `render.yaml` or a `VITE_` variable.
 
