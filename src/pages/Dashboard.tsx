@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../api';
 
 export default function Dashboard() {
-  const { token, userEmail } = useAuth();
+  const { token } = useAuth();
   const [user, setUser] = useState<any>(null);
   const [registrations, setRegistrations] = useState<any[]>([]);
   const [error, setError] = useState<string | null>(null);

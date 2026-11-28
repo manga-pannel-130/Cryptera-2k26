@@ -28,7 +28,7 @@ export default function EventCard({ id, title, description, date, time }: EventC
 
     setLoading(true);
     try {
-      const response = await registerForEvent(id, token);
+      await registerForEvent(id, token);
       setMessage({ text: 'Successfully registered for the event!', type: 'success' });
       setTimeout(() => setMessage(null), 3000);
     } catch (error: any) {

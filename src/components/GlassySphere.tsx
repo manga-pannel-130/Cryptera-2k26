@@ -1,11 +1,11 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 // MeshProps not required; keep imports minimal
 import { MeshWobbleMaterial, OrbitControls } from '@react-three/drei';
 
 function AnimatedSphere(props: any) {
   const mesh = useRef<any>(null);
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (mesh.current) {
       mesh.current.rotation.y += delta * 0.3;
       mesh.current.rotation.x += delta * 0.05;
